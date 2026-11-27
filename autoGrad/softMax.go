@@ -23,7 +23,7 @@ func SoftmaxCrossEntropy(logits *Var, labels []int) *Var {
 	probs := make([]float32, rows*cols) // saved for the backward step
 	var total float32
 
-	for i := 0; i < rows; i++ {
+	for i := range rows {
 		row := logits.Data.Data[i*cols : (i+1)*cols] // this row's scores, no copy
 
 		// TODO 1: find the biggest score in this row
@@ -55,8 +55,8 @@ func SoftmaxCrossEntropy(logits *Var, labels []int) *Var {
 	}
 
 	out.backward = func() {
-		for i := 0; i < rows; i++ {
-			for j := 0; j < cols; j++ {
+		for i := range rows {
+			for j := range cols {
 				g := probs[i*cols+j]
 				if j == labels[i] {
 					g -= 1
