@@ -38,7 +38,7 @@ func main() {
 	model := nn.NewMLP(2, 16, 3, rng)
 	opt := optim.NewSgd(model.Params(), 0.1)
 
-	for step := 0; step < 1000; step++ {
+	for step := range 1000 {
 		logits := model.Forward(x)
 		loss := autoGrad.SoftmaxCrossEntropy(logits, labels)
 
