@@ -14,19 +14,19 @@ import (
 )
 
 func main() {
-	trainImgs, err := data.LoadImages("data/mnist/train-images-idx3-ubyte")
+	trainImgs, err := data.LoadImages("data/mnist/train-images.idx3-ubyte")
 	if err != nil {
 		log.Fatal(err)
 	}
-	trainLabels, err := data.LoadLabels("data/mnist/train-labels-idx1-ubyte")
+	trainLabels, err := data.LoadLabels("data/mnist/train-labels.idx1-ubyte")
 	if err != nil {
 		log.Fatal(err)
 	}
-	testImgs, err := data.LoadImages("data/mnist/t10k-images-idx3-ubyte")
+	testImgs, err := data.LoadImages("data/mnist/t10k-images.idx3-ubyte")
 	if err != nil {
 		log.Fatal(err)
 	}
-	testLabels, err := data.LoadLabels("data/mnist/t10k-labels-idx1-ubyte")
+	testLabels, err := data.LoadLabels("data/mnist/t10k-labels.idx1-ubyte")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -34,7 +34,7 @@ func main() {
 	const (
 		pixels    = 28 * 28
 		batchSize = 64
-		epochs    = 2 // raise to 10 once this works
+		epochs    = 10 // raise to 10 once this works
 	)
 
 	rng := rand.New(rand.NewSource(42))
